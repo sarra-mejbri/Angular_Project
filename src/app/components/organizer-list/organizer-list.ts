@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Organizer } from '../../models/organizer';
-import { ORGANIZERS } from '../../data/organizers';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-organizer-list',
@@ -9,5 +9,6 @@ import { ORGANIZERS } from '../../data/organizers';
   styleUrl: './organizer-list.css',
 })
 export class OrganizerList {
-  organizers = signal<Organizer[]>(ORGANIZERS);
+  private conferenceService = inject(ConferenceService);
+  organizers = signal<Organizer[]>(this.conferenceService.getOrganizers());
 }

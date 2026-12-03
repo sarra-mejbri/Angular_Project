@@ -1,19 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { Conference } from '../../models/conference';
 import { OrganizerList } from '../../components/organizer-list/organizer-list';
-import { ConferenceService } from '../../services/conference.service';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-home',
-  imports: [DatePipe, FormsModule, RouterLink, OrganizerList],
+  imports: [DatePipe, FormsModule, OrganizerList],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
-  // Injection du service (équivalent de : constructor(private conferenceService: ConferenceService))
   private conferenceService = inject(ConferenceService);
 
   conferences = this.conferenceService.getConferences();
